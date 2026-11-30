@@ -1,6 +1,6 @@
 # kora_fuel agent guide
 
-kora_fuel provides native vehicle fuel consumption, petrol-pump refuelling, EV charging stations and LegacyFuel-compatible exports for Kora FiveM servers. Layout: `config.lua` (options and kora_lib config schema), `shared/` (station normalisation and fuel/pricing helpers), `client/` (consumption, service menu, charger props, blips), `server/` (validated purchases), `locales/`, `test/` (plain-Lua smoke tests) and `tests/` (kora_qa Gherkin scenarios).
+kora_fuel provides native vehicle fuel consumption, petrol-pump refuelling, EV charging stations and LegacyFuel-compatible exports for Kora FiveM servers. Layout: `config.lua` (options and kora_lib config schema), `shared/` (station normalisation and fuel/pricing helpers), `client/` (consumption, service menu, charger props, blips), `server/` (validated purchases), `locales/`, `.workspace/test/` (plain-Lua smoke tests) and `tests/` (kora_qa Gherkin scenarios).
 
 ## Documentation
 
@@ -14,7 +14,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

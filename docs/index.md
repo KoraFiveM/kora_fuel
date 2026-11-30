@@ -49,4 +49,4 @@ Optional consumers:
 
 ## Tests
 
-`test/run.sh` runs plain-Lua smoke tests (shared, client, blips, chargers, stations, server). `tests/*.feature` contains kora_qa Gherkin scenarios, which the manifest registers through `qa_feature`.
+`.workspace/test/run.sh` runs plain-Lua smoke tests (shared, client, blips, chargers, stations, server). `tests/*.feature` contains kora_qa Gherkin scenarios, which the manifest registers through `qa_feature`.

@@ -1,8 +1,8 @@
--- Run from anywhere: lua test/smoke/00_logging.lua
+-- Run from anywhere: lua .workspace/test/smoke/00_logging.lua
 -- An invalid charging station is skipped with a Kora.logging.warn (event + context in fields), never print.
--- Named 00_ so it runs first under test/run.sh.
+-- Named 00_ so it runs first under .workspace/test/run.sh.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
-local repoRoot = scriptDir .. '../../'
+local repoRoot = scriptDir .. '../../../'
 local calls = {}
 _G.Kora = { logging = { warn = function(event, message, fields)
     calls[#calls + 1] = { level = 'warn', event = event, message = message, fields = fields }

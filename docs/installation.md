@@ -73,4 +73,4 @@ Kora Fuel drains and refills GTA’s native 0-100 vehicle fuel level, sells refu
 
 - [kora_hud](https://github.com/KoraFiveM/kora_hud) reads the `isElectricVehicle` export to show Charge instead of Fuel. Start it after kora_fuel.
 - [kora_garages](https://github.com/KoraFiveM/kora_garages) saves the native fuel level in `player_vehicles.fuel`. kora_fuel adds no tables of its own.
-- `test/run.sh` runs plain-Lua smoke tests (shared, client, blips, chargers, stations, server). `tests/*.feature` contains kora_qa Gherkin scenarios, which the manifest registers through `qa_feature`.
+- `.workspace/test/run.sh` runs plain-Lua smoke tests (shared, client, blips, chargers, stations, server). `tests/*.feature` contains kora_qa Gherkin scenarios, which the manifest registers through `qa_feature`.
