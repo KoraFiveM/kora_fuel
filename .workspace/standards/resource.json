@@ -21,20 +21,20 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/harness.lua",
-      "test/smoke/blips.lua",
-      "test/smoke/chargers.lua",
-      "test/smoke/client.lua",
-      "test/smoke/server.lua",
-      "test/smoke/shared.lua",
-      "test/smoke/stations.lua",
+      ".workspace/test/harness.lua",
+      ".workspace/test/smoke/blips.lua",
+      ".workspace/test/smoke/chargers.lua",
+      ".workspace/test/smoke/client.lua",
+      ".workspace/test/smoke/server.lua",
+      ".workspace/test/smoke/shared.lua",
+      ".workspace/test/smoke/stations.lua",
       "tests/qa.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",
