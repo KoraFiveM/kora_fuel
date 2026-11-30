@@ -24,9 +24,9 @@ Client exports: `GetFuel(vehicle)`, `SetFuel(vehicle, level)`, and
 Start `kora_fuel` after `kora_lib`, `kora_core`, and `kora_target`, and before `kora_hud`.
 The HUD uses kora_fuel's EV classifier to render Charge rather than Fuel.
 
-## LegacyFuel compatibility
+## Compatibility
 
-`LegacyFuel`, `qb-fuel`, `ps-fuel` and `cdn-fuel` are provided with the same
+For scripts that expect `LegacyFuel`: `LegacyFuel`, `qb-fuel`, `ps-fuel` and `cdn-fuel` are provided with the same
 `GetFuel(vehicle)` and `SetFuel(vehicle, level)` exports, which use the
 same native vehicle fuel state. The legacy getter keeps fractional levels and
 the setter returns nil, while kora_fuel's existing exports keep their own return
@@ -161,3 +161,7 @@ so there is no polling thread and walking around a forecourt does no work.
 `test/run.sh` runs the shared, client, blips, chargers, stations and server smoke tests with plain Lua.
 
 Full documentation: see [docs/](docs/index.md).
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).
