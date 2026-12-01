@@ -48,7 +48,7 @@ Only the local driver's own client ticks consumption (a passenger or an unoccupi
 
 - Consumption is `Config.consumePerSecond[vehicleClass] (or .default) × multiplier × (interval ÷ 1000)`, where the multiplier is `max(idleConsumptionMultiplier, speed / Config.speedReference)` capped at `Config.maxSpeedConsumptionMultiplier`.
 - When the level reaches 0 the engine is switched off (`SetVehicleEngineOn(vehicle, false, true, true)`).
-- Consumption is purely a client-side cosmetic/gameplay effect: nothing is persisted here. A separate resource (for example `kora_garages`, mentioned in `config.lua` comments) is expected to read/write the native fuel level for saving.
+- Consumption is purely a client-side cosmetic/gameplay effect: nothing is persisted here. A separate resource (for example `kora_garages`, mentioned in `shared/config.lua` comments) is expected to read/write the native fuel level for saving.
 
 ## EV charging stations and chargers
 

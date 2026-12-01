@@ -40,7 +40,7 @@ Optional consumers:
 - [API reference](./api/index.md): exports and configuration reference
   - [Client exports](./api/client-exports.md): `GetFuel`, `SetFuel`, `isElectricVehicle`
   - [Legacy export compatibility](./api/compat.md): `LegacyFuel`, `qb-fuel`, `ps-fuel`, `cdn-fuel` aliases
-  - [Configuration](./api/configuration.md): every option in `config.lua`
+  - [Configuration](./api/configuration.md): every option in `shared/config.lua`
 - [Refuelling and charging](./refuelling-and-charging.md): player flow, EV charging stations, charger props, pricing and server checks
 - [Fuel consumption](./consumption.md): how fuel drains while driving
 - [Map blips](./blips.md): gas station and charging station blips
