@@ -6,9 +6,9 @@ sidebar_position: 4
 
 # Configuration
 
-All options live in the global `Config` table (`config.lua`), loaded on both realms. When `Kora.config.adopt` exists, every field is also registered with Kora Lib’s live config/override system (`Kora.config.number/integer/object/list/enum/...`), so a server operator can override values without editing the file; the file’s own values are simply the defaults passed into that registration.
+All options live in the global `Config` table (`shared/config.lua`), loaded on both realms. When `Kora.config.adopt` exists, every field is also registered with Kora Lib’s live config/override system (`Kora.config.number/integer/object/list/enum/...`), so a server operator can override values without editing the file; the file’s own values are simply the defaults passed into that registration.
 
-Namespace: `Config` · Source: `config.lua, shared/fuel.lua, shared/stations.lua`
+Namespace: `Config` · Source: `shared/config.lua, shared/fuel.lua, shared/stations.lua`
 
 ## Core options
 
@@ -20,7 +20,7 @@ Namespace: `Config` · Source: `config.lua, shared/fuel.lua, shared/stations.lua
 | Config.progressMsPerUnit | integer (ms) | 125 | Milliseconds added to the pump progress bar per missing fuel unit. |
 | Config.minimumProgressMs | integer (ms) | 1500 | Floor on the progress bar duration even for a tiny top-up. |
 | Config.serviceSessionGraceMs | integer (ms) | 15000 | Registered with Kora Lib’s config system as extra grace time for an authorized session; not read anywhere else in this resource’s source (see note below). |
-| Config.serviceRateLimit | &#123; max, window &#125; | &#123; max = 5, window = 10000 &#125; | Declared and schema-registered but not read by any code in this resource — confirmed by searching the whole source tree for `serviceRateLimit` (only the two definitions in `config.lua` exist). Present for future use or compatibility; it currently has no effect. |
+| Config.serviceRateLimit | &#123; max, window &#125; | &#123; max = 5, window = 10000 &#125; | Declared and schema-registered but not read by any code in this resource — confirmed by searching the whole source tree for `serviceRateLimit` (only the two definitions in `shared/config.lua` exist). Present for future use or compatibility; it currently has no effect. |
 | Config.paymentAccounts | string[] | &#123; 'cash', 'bank' &#125; | kora_core accounts offered at the pay form, in display order. Must be accounts kora_core understands (`cash`, `bank`, `crypto`). |
 | Config.pricePerUnit.fuel / .charge | number | 2.0 / 1.25 | Dollars per native fuel unit, for petrol and (non-charging-station) electric service respectively. |
 | Config.priceRounding | 'up' \| 'nearest' \| 'down' | 'up' | Whole-dollar rounding of the exact units × price total. `down` can make a sub-$1 total free. |
@@ -55,7 +55,7 @@ A separate, optional network of dedicated EV chargers, distinct from petrol pump
 
 ## Unused field: Config.serviceRateLimit
 
-Present in `config.lua` and registered with the Kora Lib config schema, but grepping the whole resource for `serviceRateLimit` finds no code that reads it — there is no actual rate limiter keyed on it. Purchase attempts are only throttled by the per-player `busy` flag and the progress-bar duration (see Events).
+Present in `shared/config.lua` and registered with the Kora Lib config schema, but grepping the whole resource for `serviceRateLimit` finds no code that reads it — there is no actual rate limiter keyed on it. Purchase attempts are only throttled by the per-player `busy` flag and the progress-bar duration (see Events).
 
 ## Unclear: Config.serviceSessionGraceMs
 
@@ -67,7 +67,7 @@ Every numeric/list option above takes effect after a restart of `kora_fuel` unle
 
 ## Defaults and details from the code
 
-The sections below were added from `config.lua` and list the defaults and ranges that the tables above leave as "see source".
+The sections below were added from `shared/config.lua` and list the defaults and ranges that the tables above leave as "see source".
 
 ### Consumption
 

@@ -23,7 +23,7 @@ Kora Fuel drains and refills GTA’s native 0-100 vehicle fuel level, sells refu
    ensure kora_fuel
    ```
 
-4. **Check the manifest** — Shared scripts load `shared/stations.lua` (validates `Config.charging.stations`) before `config.lua`, then `shared/fuel.lua` (the `Fuel.*` helpers used by both realms).
+4. **Check the manifest** — Shared scripts load `shared/stations.lua` (validates `Config.charging.stations`) before `shared/config.lua`, then `shared/fuel.lua` (the `Fuel.*` helpers used by both realms).
 
    ```lua title="fxmanifest.lua" {20}
    fx_version 'cerulean'
@@ -44,7 +44,7 @@ Kora Fuel drains and refills GTA’s native 0-100 vehicle fuel level, sells refu
    shared_script '@kora_lib/init.lua'
    shared_scripts {
        'shared/stations.lua',
-       'config.lua',
+       'shared/config.lua',
        'shared/fuel.lua',
    }
 
@@ -60,11 +60,11 @@ Kora Fuel drains and refills GTA’s native 0-100 vehicle fuel level, sells refu
 
 5. **Legacy export names keep working** — The manifest `provide`s `LegacyFuel`, `qb-fuel`, `ps-fuel` and `cdn-fuel`. Resources calling `exports.LegacyFuel:GetFuel(vehicle)` / `SetFuel(vehicle, level)` (or the `qb-fuel`/`ps-fuel`/`cdn-fuel` equivalents) keep working unchanged: Kora Fuel registers those export names itself through `Kora.compat.provideExport` and answers with the native fuel level.
 
-6. **Edit the config** — Edit `config.lua` for pricing, consumption rates, electric vehicle models and station coordinates, and `shared/stations.lua`-validated `Config.charging.stations` for EV chargers. No SQL import or database setup is needed.
+6. **Edit the config** — Edit `shared/config.lua` for pricing, consumption rates, electric vehicle models and station coordinates, and `shared/stations.lua`-validated `Config.charging.stations` for EV chargers. No SQL import or database setup is needed.
 
 ## Start order and startup behavior
 
-- There is no readiness gate: config is normalized at load time (`Fuel.normalizeChargingStations` cleans `Config.charging.stations` once in `config.lua`, and again through a `Kora.config.onChange` listener if `Kora.config.onChange` exists, so a live-reloaded override is re-validated).
+- There is no readiness gate: config is normalized at load time (`Fuel.normalizeChargingStations` cleans `Config.charging.stations` once in `shared/config.lua`, and again through a `Kora.config.onChange` listener if `Kora.config.onChange` exists, so a live-reloaded override is re-validated).
 - A charging station with a bad `coords`, missing `label`, or invalid `offset`/`radius`/`hideModel` is dropped with a console warning (`[kora_fuel] Skipping EV charging station #<n> "<label>": <field> <reason>.`); the rest still load.
 - Petrol pump interaction is registered once at client load via `Kora.interact.addModel(Config.pumpModels, ...)`. Charging-station target zones and charger props are created once at client load by `registerChargingStations()` (client/main.lua) and `start()` (client/chargers.lua); neither re-runs automatically if `Config.charging.stations` changes at runtime.
 - Map blips (client/blips.lua) do re-run: they are created once at client load, and the coordinate watcher that keeps a `nearestOnly` blip re-picked is registered again on `onClientResourceStart` of `kora_lib` (client/blips.lua:158).

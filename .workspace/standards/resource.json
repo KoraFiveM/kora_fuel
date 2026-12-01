@@ -8,7 +8,7 @@
       "client/main.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
+      "server/kora_versioncheck.lua",
       "server/main.lua"
     ],
     "shared": [
@@ -28,7 +28,7 @@
       ".workspace/test/smoke/server.lua",
       ".workspace/test/smoke/shared.lua",
       ".workspace/test/smoke/stations.lua",
-      "tests/qa.lua"
+      ".workspace/qa/qa.lua"
     ]
   },
   "exclude": [
