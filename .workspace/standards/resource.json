@@ -27,8 +27,7 @@
       ".workspace/test/smoke/client.lua",
       ".workspace/test/smoke/server.lua",
       ".workspace/test/smoke/shared.lua",
-      ".workspace/test/smoke/stations.lua",
-      ".workspace/qa/qa.lua"
+      ".workspace/test/smoke/stations.lua"
     ]
   },
   "exclude": [

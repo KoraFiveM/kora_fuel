@@ -1,6 +1,6 @@
 # kora_fuel agent guide
 
-kora_fuel provides native vehicle fuel consumption, petrol-pump refuelling, EV charging stations and LegacyFuel-compatible exports for Kora FiveM servers. Layout: `shared/` (`config.lua` options and kora_lib config schema, station normalisation and fuel/pricing helpers), `client/` (consumption, service menu, charger props, blips), `server/` (validated purchases), `locales/`, `.workspace/test/` (plain-Lua smoke tests) and `.workspace/qa/` (kora_qa Gherkin scenarios).
+kora_fuel provides native vehicle fuel consumption, petrol-pump refuelling, EV charging stations and LegacyFuel-compatible exports for Kora FiveM servers. Layout: `shared/` (`config.lua` options and kora_lib config schema, station normalisation and fuel/pricing helpers), `client/` (consumption, service menu, charger props, blips), `server/` (validated purchases), `locales/`, `.workspace/test/` (plain-Lua smoke tests).
 
 ## Documentation
 
