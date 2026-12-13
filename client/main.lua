@@ -14,7 +14,9 @@ end
 local nativeElectric = {}
 
 local function isNativeElectric(vehicle)
-    if not Config.electric or not Config.electric.useNative then return false end
+    if not Config.electric or not Config.electric.useNative then
+        return false
+    end
     local model = GetEntityModel(vehicle)
     local known = nativeElectric[model]
     if known == nil then
@@ -28,7 +30,9 @@ end
 ---@param vehicle integer
 ---@return boolean
 local function isElectricVehicle(vehicle)
-    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then return false end
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then
+        return false
+    end
     return Fuel.isElectricModel(GetEntityModel(vehicle)) or isNativeElectric(vehicle)
 end
 
@@ -61,19 +65,27 @@ local fuelNozzle = {
 
 exports('GetFuel', currentLevel)
 local function setFuel(vehicle, level)
-    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then return false end
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then
+        return false
+    end
     SetVehicleFuelLevel(vehicle, Fuel.clampLevel(level) + 0.0)
     return true
 end
 exports('SetFuel', setFuel)
 
 local function legacyGetFuel(vehicle)
-    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) or not IsEntityAVehicle(vehicle) then return end
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) or not IsEntityAVehicle(vehicle) then
+        return
+    end
     return GetVehicleFuelLevel(vehicle)
 end
 local function legacySetFuel(vehicle, level)
-    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) or not IsEntityAVehicle(vehicle) then return end
-    if type(level) ~= 'number' or level ~= level or math.abs(level) == math.huge then return end
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) or not IsEntityAVehicle(vehicle) then
+        return
+    end
+    if type(level) ~= 'number' or level ~= level or math.abs(level) == math.huge then
+        return
+    end
     NetworkRequestControlOfEntity(vehicle)
     setFuel(vehicle, level)
 end
@@ -86,7 +98,9 @@ end
 
 local function nearServicePoint(coords)
     for _, station in ipairs(Config.stations) do
-        if #(coords - station) <= Config.serviceRadius then return true end
+        if #(coords - station) <= Config.serviceRadius then
+            return true
+        end
     end
     return false
 end
@@ -118,8 +132,11 @@ end
 local function pumpRefusal(coords)
     local message = Config.charging.pumpMessage
     local station, distance = Fuel.nearestCharger(coords)
-    if not station then return message end
-    local away = distance >= 1000.0 and Kora.lang('error.kilometre', distance / 1000.0) or Kora.lang('error.metre', math.floor(distance))
+    if not station then
+        return message
+    end
+    local away = distance >= 1000.0 and Kora.lang('error.kilometre', distance / 1000.0)
+        or Kora.lang('error.metre', math.floor(distance))
     message = ('%s %s'):format(message, Kora.lang('error.nearest_charger', station.label, away))
     if Config.charging.waypointToNearest then
         local at = Fuel.chargerPosition(station)
@@ -139,24 +156,35 @@ local function unitCount(quantity)
     return Kora.lang('menu.unit_count', quantity, Kora.lang(quantity == 1 and 'menu.unit' or 'menu.units'))
 end
 
-local roundingNote = { up = Kora.lang('menu.rounded_up'), nearest = Kora.lang('menu.rounded'), down = Kora.lang('menu.rounded_down') }
+local roundingNote =
+    { up = Kora.lang('menu.rounded_up'), nearest = Kora.lang('menu.rounded'), down = Kora.lang('menu.rounded_down') }
 
 -- Payments are whole dollars, so a total that is not exactly units x price
 -- says what it was rounded from: "1 unit ($1.25 rounded up)".
 local function totalDescription(spec, quantity)
     local exact = spec.exactFor(quantity)
-    if exact == spec.priceFor(quantity) then return unitCount(quantity) end
-    return Kora.lang('menu.total_detail', unitCount(quantity), exact,
-        roundingNote[Config.priceRounding] or roundingNote.up)
+    if exact == spec.priceFor(quantity) then
+        return unitCount(quantity)
+    end
+    return Kora.lang(
+        'menu.total_detail',
+        unitCount(quantity),
+        exact,
+        roundingNote[Config.priceRounding] or roundingNote.up
+    )
 end
 
 -- Static for the lifetime of the shell. Per-open values (netId, level, capacity)
 -- travel in openApp's private `data` and come back as `context.data`.
 local function onAppAction(actionId, context)
-    if actionId ~= 'fuel-submit' then return end
+    if actionId ~= 'fuel-submit' then
+        return
+    end
 
     local data, value = context.data, context.value
-    if type(data) ~= 'table' or type(value) ~= 'table' then return end
+    if type(data) ~= 'table' or type(value) ~= 'table' then
+        return
+    end
 
     local quantity = math.floor(tonumber(value.quantity) or 0)
     if quantity < 1 or quantity > data.capacity then
@@ -170,7 +198,12 @@ end
 local function buildApp(spec)
     local accountOptions = {}
     for _, account in ipairs(spec.accounts) do
-        accountOptions[#accountOptions + 1] = { value = account, label = account == 'cash' and Kora.lang('menu.account_cash') or account == 'bank' and Kora.lang('menu.account_bank') or titleCase(account) }
+        accountOptions[#accountOptions + 1] = {
+            value = account,
+            label = account == 'cash' and Kora.lang('menu.account_cash') or account == 'bank' and Kora.lang(
+                'menu.account_bank'
+            ) or titleCase(account),
+        }
     end
 
     local unitLabel = Kora.lang(spec.electric and 'menu.battery_label' or 'menu.fuel_label')
@@ -222,8 +255,12 @@ local function buildApp(spec)
                                 {
                                     id = 'quantity',
                                     label = Kora.lang('menu.amount_to_add'),
-                                    description = Kora.lang('menu.price_limit', spec.unitPrice,
-                                        unitCount(spec.capacity), spec.unitPrice % 1 ~= 0 and Kora.lang('menu.whole_dollars') or ''),
+                                    description = Kora.lang(
+                                        'menu.price_limit',
+                                        spec.unitPrice,
+                                        unitCount(spec.capacity),
+                                        spec.unitPrice % 1 ~= 0 and Kora.lang('menu.whole_dollars') or ''
+                                    ),
                                     type = 'range',
                                     min = 1,
                                     max = spec.capacity,
@@ -249,9 +286,13 @@ local function buildApp(spec)
         onAction = onAppAction,
     }
     definition.onChange = function(actionId, context)
-        if actionId ~= 'fuel-submit' then return end
+        if actionId ~= 'fuel-submit' then
+            return
+        end
         local quantity = tonumber(context.value.quantity)
-        if not quantity or quantity % 1 ~= 0 or quantity < 1 or quantity > spec.capacity then return end
+        if not quantity or quantity % 1 ~= 0 or quantity < 1 or quantity > spec.capacity then
+            return
+        end
 
         local total = definition.navigation[1].content.blocks[2].items[2]
         total.value = ('$%d'):format(spec.priceFor(quantity))
@@ -263,7 +304,9 @@ end
 
 local function openServiceMenu(site)
     local vehicle, pedCoords = closestServiceVehicle(site)
-    if not vehicle then return end
+    if not vehicle then
+        return
+    end
 
     local electric = isElectricVehicle(vehicle)
     if site == 'pump' and electric and not Fuel.pumpsAcceptElectric() then
@@ -288,14 +331,21 @@ local function openServiceMenu(site)
 
     Kora.nui.registerApp(buildApp({
         title = Kora.lang(electric and 'menu.charge_vehicle' or 'menu.refuel_vehicle'),
-        description = site == 'charger' and Kora.lang('menu.charger_description', Fuel.nearestCharger(pedCoords, Config.charging.serviceRadius).label) or nil,
+        description = site == 'charger' and Kora.lang(
+            'menu.charger_description',
+            Fuel.nearestCharger(pedCoords, Config.charging.serviceRadius).label
+        ) or nil,
         electric = electric,
         level = level,
         capacity = capacity,
         accounts = Config.paymentAccounts,
         unitPrice = Fuel.unitPrice(kind, site),
-        priceFor = function(quantity) return Fuel.price(kind, quantity, site) end,
-        exactFor = function(quantity) return Fuel.exactPrice(kind, quantity, site) end,
+        priceFor = function(quantity)
+            return Fuel.price(kind, quantity, site)
+        end,
+        exactFor = function(quantity)
+            return Fuel.exactPrice(kind, quantity, site)
+        end,
     }))
 
     Kora.nui.openApp(appId, {
@@ -304,18 +354,30 @@ local function openServiceMenu(site)
 end
 
 Kora.interact.addModel(Config.pumpModels, {
-    { label = Kora.lang('menu.service_nearby'), icon = 'fuel', action = function() openServiceMenu('pump') end },
+    {
+        label = Kora.lang('menu.service_nearby'),
+        icon = 'fuel',
+        action = function()
+            openServiceMenu('pump')
+        end,
+    },
 }, 2.5)
 
 Kora.callback.register('kora_fuel:runProgress', function(netId, duration, electric)
     local vehicle = NetworkGetEntityFromNetworkId(netId)
-    if vehicle == 0 or not DoesEntityExist(vehicle) then return false end
-    if GetIsVehicleEngineRunning(vehicle) then return false end
+    if vehicle == 0 or not DoesEntityExist(vehicle) then
+        return false
+    end
+    if GetIsVehicleEngineRunning(vehicle) then
+        return false
+    end
 
     local ped = PlayerPedId()
     TaskTurnPedToFaceEntity(ped, vehicle, 750)
     Wait(750)
-    if not DoesEntityExist(vehicle) or GetIsVehicleEngineRunning(vehicle) then return false end
+    if not DoesEntityExist(vehicle) or GetIsVehicleEngineRunning(vehicle) then
+        return false
+    end
 
     local label = Kora.lang(electric and 'menu.charging_vehicle' or 'menu.refuelling_vehicle')
     local completed = Kora.progressbar.start({
@@ -333,9 +395,13 @@ Kora.callback.register('kora_fuel:runProgress', function(netId, duration, electr
 end)
 
 RegisterNetEvent('kora_fuel:client:fillVehicle', function(netId, quantity)
-    if source ~= 65535 then return end
+    if source ~= 65535 then
+        return
+    end
     local vehicle = type(netId) == 'number' and NetworkGetEntityFromNetworkId(netId) or 0
-    if vehicle == 0 or not DoesEntityExist(vehicle) or type(quantity) ~= 'number' then return end
+    if vehicle == 0 or not DoesEntityExist(vehicle) or type(quantity) ~= 'number' then
+        return
+    end
     SetVehicleFuelLevel(vehicle, Fuel.clampLevel(currentLevel(vehicle) + quantity) + 0.0)
 end)
 
@@ -350,26 +416,35 @@ local drivenVehicle, drivenSeat
 local consuming = false
 
 local function consumeTick(vehicle)
-    if not GetIsVehicleEngineRunning(vehicle) then return end
+    if not GetIsVehicleEngineRunning(vehicle) then
+        return
+    end
 
     local level = rawLevel(vehicle)
     if level <= 0 then
         SetVehicleEngineOn(vehicle, false, true, true)
     else
-        local used = Fuel.calculateConsumption(GetVehicleClass(vehicle), GetEntitySpeed(vehicle), Config.consumeInterval)
+        local used =
+            Fuel.calculateConsumption(GetVehicleClass(vehicle), GetEntitySpeed(vehicle), Config.consumeInterval)
         local nextLevel = Fuel.clampLevel(level - used)
         SetVehicleFuelLevel(vehicle, nextLevel)
-        if nextLevel <= 0 then SetVehicleEngineOn(vehicle, false, true, true) end
+        if nextLevel <= 0 then
+            SetVehicleEngineOn(vehicle, false, true, true)
+        end
     end
 end
 
 local function startConsuming()
-    if consuming or not drivenVehicle or drivenSeat ~= -1 then return end
+    if consuming or not drivenVehicle or drivenSeat ~= -1 then
+        return
+    end
     consuming = true
     CreateThread(function()
         while true do
             Wait(Config.consumeInterval)
-            if not drivenVehicle or drivenSeat ~= -1 then break end
+            if not drivenVehicle or drivenSeat ~= -1 then
+                break
+            end
             consumeTick(drivenVehicle)
         end
         consuming = false
@@ -385,14 +460,18 @@ local playerPed
 local function watchCache()
     Kora.cache.onChange('vehicle', function(vehicle)
         drivenVehicle = vehicle
-        if vehicle and vehicle ~= 0 and DoesEntityExist(vehicle) then isNativeElectric(vehicle) end
+        if vehicle and vehicle ~= 0 and DoesEntityExist(vehicle) then
+            isNativeElectric(vehicle)
+        end
         startConsuming()
     end)
     Kora.cache.onChange('seat', function(seat)
         drivenSeat = seat
         startConsuming()
     end)
-    Kora.cache.onChange('ped', function(ped) playerPed = ped end)
+    Kora.cache.onChange('ped', function(ped)
+        playerPed = ped
+    end)
 
     drivenVehicle, drivenSeat, playerPed = Kora.cache.vehicle(), Kora.cache.seat(), Kora.cache.ped()
     startConsuming()
@@ -400,7 +479,9 @@ end
 
 watchCache()
 AddEventHandler('onClientResourceStart', function(resource)
-    if resource == 'kora_lib' then watchCache() end
+    if resource == 'kora_lib' then
+        watchCache()
+    end
 end)
 
 -- EV charging stations. One target zone per charger (the props themselves are
@@ -415,20 +496,24 @@ local chargeCheck = { at = -CHARGE_CHECK_MS, ready = false }
 -- charge offers nothing rather than a menu that can only answer "full".
 local function chargeableVehicleNearby()
     local now = GetGameTimer()
-    if now - chargeCheck.at < CHARGE_CHECK_MS then return chargeCheck.ready end
+    if now - chargeCheck.at < CHARGE_CHECK_MS then
+        return chargeCheck.ready
+    end
     chargeCheck.at = now
 
     local vehicle = drivenVehicle
     if not vehicle then
         vehicle = Kora.closest.vehicle(GetEntityCoords(playerPed), Config.vehicleSearchDistance).id
     end
-    chargeCheck.ready = vehicle and isElectricVehicle(vehicle)
-        and currentLevel(vehicle) < math.floor(Config.maxLevel) or false
+    chargeCheck.ready = vehicle and isElectricVehicle(vehicle) and currentLevel(vehicle) < math.floor(Config.maxLevel)
+        or false
     return chargeCheck.ready
 end
 
 local function registerChargingStations()
-    if not Fuel.chargingEnabled() then return end
+    if not Fuel.chargingEnabled() then
+        return
+    end
     local charging = Config.charging
 
     local zoneOptions = {
@@ -436,7 +521,9 @@ local function registerChargingStations()
             label = Kora.lang('menu.charge_vehicle'),
             icon = 'Zap',
             canInteract = chargeableVehicleNearby,
-            onSelect = function() openServiceMenu('charger') end,
+            onSelect = function()
+                openServiceMenu('charger')
+            end,
         },
     }
     local lift = tonumber(charging.prop and charging.prop.targetHeight) or 1.0
@@ -458,7 +545,9 @@ local function registerChargingStations()
                 label = Kora.lang('menu.charge_vehicle'),
                 icon = 'zap',
                 canInteract = chargeableVehicleNearby,
-                action = function() openServiceMenu('charger') end,
+                action = function()
+                    openServiceMenu('charger')
+                end,
             },
         }, charging.interactDistance)
     end

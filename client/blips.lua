@@ -41,7 +41,9 @@ local function placeBlip(group, entry)
         options.category = 'Fuel'
         ok, blip = pcall(Kora.blips.create, entry.coords, options)
     end
-    if ok and blip then group.blips[#group.blips + 1] = blip end
+    if ok and blip then
+        group.blips[#group.blips + 1] = blip
+    end
 end
 
 local function nearestEntry(entries, coords)
@@ -49,14 +51,18 @@ local function nearestEntry(entries, coords)
     for _, entry in ipairs(entries) do
         local dx, dy = entry.coords.x - coords.x, entry.coords.y - coords.y
         local distance = dx * dx + dy * dy
-        if not bestDistance or distance < bestDistance then best, bestDistance = entry, distance end
+        if not bestDistance or distance < bestDistance then
+            best, bestDistance = entry, distance
+        end
     end
     return best
 end
 
 local function showNearest(group, coords)
     local entry = coords and nearestEntry(group.entries, coords)
-    if not entry or entry == group.shown then return end
+    if not entry or entry == group.shown then
+        return
+    end
     clearGroup(group)
     placeBlip(group, entry)
     group.shown = entry
@@ -64,20 +70,28 @@ end
 
 local function playerCoords()
     local coords = Kora.cache.coords and Kora.cache.coords()
-    if coords then return coords end
+    if coords then
+        return coords
+    end
     return GetEntityCoords(PlayerPedId())
 end
 
 local lastPick
 local function onCoords(coords)
-    if not coords then return end
+    if not coords then
+        return
+    end
     if lastPick then
         local dx, dy = coords.x - lastPick.x, coords.y - lastPick.y
-        if dx * dx + dy * dy < NEAREST_RECHECK * NEAREST_RECHECK then return end
+        if dx * dx + dy * dy < NEAREST_RECHECK * NEAREST_RECHECK then
+            return
+        end
     end
     lastPick = { x = coords.x, y = coords.y }
     for _, group in pairs(groups) do
-        if group.nearestOnly then showNearest(group, coords) end
+        if group.nearestOnly then
+            showNearest(group, coords)
+        end
     end
 end
 
@@ -85,7 +99,9 @@ end
 -- registered again then (see the onClientResourceStart handler below).
 local watching = false
 local function watchCoords()
-    if watching or not (groups.gas.nearestOnly or groups.charging.nearestOnly) then return end
+    if watching or not (groups.gas.nearestOnly or groups.charging.nearestOnly) then
+        return
+    end
     watching = true
     Kora.cache.onChange('coords', onCoords)
 end
@@ -99,18 +115,26 @@ local function showGroup(group, entries, nearestOnly)
         showNearest(group, coords)
         return
     end
-    for _, entry in ipairs(entries) do placeBlip(group, entry) end
+    for _, entry in ipairs(entries) do
+        placeBlip(group, entry)
+    end
 end
 
 local function chargingEntries()
     local settings = Config.charging and Config.charging.blips
-    if not settings or not settings.enabled or not Fuel.chargingEnabled() then return {}, false end
+    if not settings or not settings.enabled or not Fuel.chargingEnabled() then
+        return {}, false
+    end
 
-    local function pick(key) return settings[key] end
+    local function pick(key)
+        return settings[key]
+    end
     local entries = {}
     for _, station in ipairs(Config.charging.stations) do
         local name = settings.label
-        if settings.showStationName and station.label then name = ('%s - %s'):format(settings.label, station.label) end
+        if settings.showStationName and station.label then
+            name = ('%s - %s'):format(settings.label, station.label)
+        end
         entries[#entries + 1] = { coords = Fuel.chargerPosition(station), pick = pick, name = name }
     end
     return entries, settings.nearestOnly
@@ -118,7 +142,9 @@ end
 
 local function gasEntries()
     local settings = Config.blips
-    if not settings or not settings.enabled then return {}, false end
+    if not settings or not settings.enabled then
+        return {}, false
+    end
 
     local entries = {}
     local mergeRadius = (settings.mergeRadius or 0.0) + 0.0
@@ -126,7 +152,9 @@ local function gasEntries()
     for index, station in ipairs(Config.stations) do
         local override = settings.perStation and settings.perStation[index] or {}
         local function pick(key)
-            if override[key] ~= nil then return override[key] end
+            if override[key] ~= nil then
+                return override[key]
+            end
             return settings[key]
         end
 
@@ -156,11 +184,15 @@ end
 CreateThread(createBlips)
 
 AddEventHandler('onClientResourceStart', function(resource)
-    if resource ~= 'kora_lib' then return end
+    if resource ~= 'kora_lib' then
+        return
+    end
     watching = false
     watchCoords()
 end)
 
 AddEventHandler('onResourceStop', function(resourceName)
-    if resourceName == GetCurrentResourceName() then removeBlips() end
+    if resourceName == GetCurrentResourceName() then
+        removeBlips()
+    end
 end)

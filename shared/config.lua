@@ -55,11 +55,38 @@ Config.consumePerSecond = {
 -- newer GTA builds are also picked up by Config.electric.useNative below, so
 -- this list only has to cover addons and older game builds.
 Config.electricVehicles = {
-    'airtug', 'buffalo5', 'caddy', 'caddy2', 'caddy3', 'coureur', 'cyclone',
-    'cyclone2', 'dilettante', 'dilettante2', 'envisage', 'estride', 'imorgon',
-    'inductor', 'inductor2', 'iwagen', 'khamelion', 'neon', 'omnisegt',
-    'pipistrello', 'powersurge', 'raiden', 'rcbandito', 'surge', 'suzume',
-    'tezeract', 'virtue', 'vivanite', 'vivanite2', 'voltic', 'voltic2', 'xtreme',
+    'airtug',
+    'buffalo5',
+    'caddy',
+    'caddy2',
+    'caddy3',
+    'coureur',
+    'cyclone',
+    'cyclone2',
+    'dilettante',
+    'dilettante2',
+    'envisage',
+    'estride',
+    'imorgon',
+    'inductor',
+    'inductor2',
+    'iwagen',
+    'khamelion',
+    'neon',
+    'omnisegt',
+    'pipistrello',
+    'powersurge',
+    'raiden',
+    'rcbandito',
+    'surge',
+    'suzume',
+    'tezeract',
+    'virtue',
+    'vivanite',
+    'vivanite2',
+    'voltic',
+    'voltic2',
+    'xtreme',
 }
 
 Config.electric = {
@@ -74,8 +101,12 @@ Config.electric = {
 -- adapts automatically: an EV shows "Charge vehicle", every other vehicle
 -- shows "Refuel vehicle".
 Config.pumpModels = {
-    'prop_gas_pump_1a', 'prop_gas_pump_1b', 'prop_gas_pump_1c',
-    'prop_gas_pump_1d', 'prop_vintage_pump', 'prop_gas_pump_old2',
+    'prop_gas_pump_1a',
+    'prop_gas_pump_1b',
+    'prop_gas_pump_1c',
+    'prop_gas_pump_1d',
+    'prop_vintage_pump',
+    'prop_gas_pump_old2',
     'prop_gas_pump_old3', -- Grapeseed
 }
 
@@ -84,17 +115,28 @@ Config.pumpModels = {
 -- The default list is the vanilla map's petrol-station network. EVs charge at
 -- Config.charging.stations instead unless Config.charging.allowAtPumps is on.
 Config.stations = {
-    vector3(49.4187, 2778.793, 58.043), vector3(263.894, 2606.463, 44.983),
-    vector3(1039.958, 2671.134, 39.550), vector3(1207.260, 2660.175, 37.899),
-    vector3(2539.685, 2594.192, 37.944), vector3(2679.858, 3263.946, 55.240),
-    vector3(2005.055, 3773.887, 32.403), vector3(1687.156, 4929.392, 42.078),
-    vector3(1701.314, 6416.028, 32.763), vector3(179.857, -1562.329, 29.263),
-    vector3(-94.461, -1761.405, 29.534), vector3(-723.145, -935.051, 19.213),
-    vector3(-526.019, -1211.003, 18.184), vector3(-70.2148, -1761.792, 29.534),
-    vector3(265.648, -1261.309, 29.292), vector3(819.653, -1028.846, 26.403),
-    vector3(1208.951, -1402.567, 35.224), vector3(1181.381, -330.847, 69.316),
-    vector3(620.843, 269.100, 103.089), vector3(2581.321, 362.039, 108.468),
-    vector3(176.631, -1562.026, 29.263), vector3(-319.292, -1471.715, 30.549),
+    vector3(49.4187, 2778.793, 58.043),
+    vector3(263.894, 2606.463, 44.983),
+    vector3(1039.958, 2671.134, 39.550),
+    vector3(1207.260, 2660.175, 37.899),
+    vector3(2539.685, 2594.192, 37.944),
+    vector3(2679.858, 3263.946, 55.240),
+    vector3(2005.055, 3773.887, 32.403),
+    vector3(1687.156, 4929.392, 42.078),
+    vector3(1701.314, 6416.028, 32.763),
+    vector3(179.857, -1562.329, 29.263),
+    vector3(-94.461, -1761.405, 29.534),
+    vector3(-723.145, -935.051, 19.213),
+    vector3(-526.019, -1211.003, 18.184),
+    vector3(-70.2148, -1761.792, 29.534),
+    vector3(265.648, -1261.309, 29.292),
+    vector3(819.653, -1028.846, 26.403),
+    vector3(1208.951, -1402.567, 35.224),
+    vector3(1181.381, -330.847, 69.316),
+    vector3(620.843, 269.100, 103.089),
+    vector3(2581.321, 362.039, 108.468),
+    vector3(176.631, -1562.026, 29.263),
+    vector3(-319.292, -1471.715, 30.549),
     vector3(1784.324, 3330.550, 41.253),
 }
 
@@ -127,7 +169,6 @@ Config.blips = {
 -- Config.vehicleSearchDistance of the player (or the player sits in it). The
 -- server also checks the player is within `serviceRadius` of a station before
 -- taking payment, so this list is an authorization boundary.
---
 -- Station fields: `label` (map and message name), `coords` (the ground point
 -- the charger stands on), `heading` (degrees), optional `offset` (world-space
 -- metres added to coords, to nudge a charger without retyping it), optional
@@ -138,7 +179,6 @@ Config.blips = {
 -- { x, y, z }. Each station is checked on its own (shared/stations.lua): one
 -- with a bad field is skipped with a console warning naming it, and the rest
 -- still load.
---
 -- The defaults stand exactly where GTA places the forecourt air pump
 -- (prop_gas_airunit01) at each station, with its heading, so every charger is
 -- on the station's own ground, clear of buildings and reachable by car. That
@@ -189,19 +229,84 @@ Config.charging = {
     -- Off by default: the charger prop marks the spot.
     worldIcon = false,
     stations = {
-        { label = 'Murrieta Heights', coords = vector3(1194.54, -1391.44, 34.40), heading = 90.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'La Puerta', coords = vector3(-334.59, -1455.46, 29.54), heading = 0.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Little Seoul', coords = vector3(-727.31, -906.89, 18.05), heading = 0.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Little Seoul South', coords = vector3(-546.88, -1221.65, 17.31), heading = 65.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Elysian Island', coords = vector3(-60.77, -2536.23, 5.19), heading = 235.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Pacific Bluffs', coords = vector3(-2078.15, -298.24, 12.29), heading = 354.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Downtown Vinewood', coords = vector3(625.68, 247.43, 102.06), heading = 150.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Tataviam Mountains', coords = vector3(2555.33, 347.47, 107.65), heading = 0.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Route 68 West', coords = vector3(62.59, 2788.68, 56.92), heading = 53.0, hideModel = 'prop_gas_airunit01' },
-        { label = 'Route 68 East', coords = vector3(1017.87, 2654.75, 38.74), heading = 90.7, hideModel = 'prop_gas_airunit01' },
-        { label = 'Senora Freeway', coords = vector3(2691.46, 3267.82, 54.28), heading = 239.6, hideModel = 'prop_gas_airunit01' },
-        { label = 'Grapeseed', coords = vector3(1697.68, 4918.80, 41.11), heading = 325.5, hideModel = 'prop_gas_airunit01' },
-        { label = 'Paleto Bay', coords = vector3(-91.02, 6391.60, 30.68), heading = 225.3, hideModel = 'prop_gas_airunit01' },
+        {
+            label = 'Murrieta Heights',
+            coords = vector3(1194.54, -1391.44, 34.40),
+            heading = 90.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'La Puerta',
+            coords = vector3(-334.59, -1455.46, 29.54),
+            heading = 0.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Little Seoul',
+            coords = vector3(-727.31, -906.89, 18.05),
+            heading = 0.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Little Seoul South',
+            coords = vector3(-546.88, -1221.65, 17.31),
+            heading = 65.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Elysian Island',
+            coords = vector3(-60.77, -2536.23, 5.19),
+            heading = 235.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Pacific Bluffs',
+            coords = vector3(-2078.15, -298.24, 12.29),
+            heading = 354.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Downtown Vinewood',
+            coords = vector3(625.68, 247.43, 102.06),
+            heading = 150.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Tataviam Mountains',
+            coords = vector3(2555.33, 347.47, 107.65),
+            heading = 0.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Route 68 West',
+            coords = vector3(62.59, 2788.68, 56.92),
+            heading = 53.0,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Route 68 East',
+            coords = vector3(1017.87, 2654.75, 38.74),
+            heading = 90.7,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Senora Freeway',
+            coords = vector3(2691.46, 3267.82, 54.28),
+            heading = 239.6,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Grapeseed',
+            coords = vector3(1697.68, 4918.80, 41.11),
+            heading = 325.5,
+            hideModel = 'prop_gas_airunit01',
+        },
+        {
+            label = 'Paleto Bay',
+            coords = vector3(-91.02, 6391.60, 30.68),
+            heading = 225.3,
+            hideModel = 'prop_gas_airunit01',
+        },
     },
     -- Map blips, one per station, created through Kora.blips so players can
     -- also hide them with /blips. `sprite` and `colour` are GTA blip ids
@@ -281,8 +386,8 @@ if Kora and Kora.config and Kora.config.adopt then
             description = 'Sets the rolling rate-limit window in milliseconds used to count one player’s refuel or charge session requests.',
         }),
     }, { advanced = true })
-    Config.paymentAccounts = Kora.config.list(Config.paymentAccounts,
-        Kora.config.enum('cash', { options = { 'cash', 'bank', 'crypto' } }), {
+    Config.paymentAccounts =
+        Kora.config.list(Config.paymentAccounts, Kora.config.enum('cash', { options = { 'cash', 'bank', 'crypto' } }), {
             advanced = false,
             label = 'Accepted payment accounts',
             description = 'Lists the player money accounts accepted for fuel and charging purchases, in display priority order. Every entry must be a supported kora_core account; removing an account prevents players from selecting it at the pump.',
@@ -332,34 +437,35 @@ if Kora and Kora.config and Kora.config.adopt then
         label = 'Maximum speed consumption multiplier',
         description = 'Caps the amount by which speed can multiply the base vehicle-class consumption rate. This prevents unusually fast or modified vehicles from producing unbounded fuel drain.',
     })
-    Config.consumePerSecond = Kora.config.map(Config.consumePerSecond, Kora.config.number(0.0, {
-        min = 0.0,
-        step = 0.001,
-    }), {
-        keyType = 'mixed',
-        requiredKeys = { 'default' },
-        label = 'Fuel consumption by vehicle class',
-        description = 'Sets the fuel or battery charge consumed each second at the reference speed for every GTA vehicle class. Numeric keys are GTA class IDs; the “default” row is used when a class has no explicit rate. Values must be zero or greater, and changes take effect after kora_fuel restarts.',
+    Config.consumePerSecond = Kora.config.map(
+        Config.consumePerSecond,
+        Kora.config.number(0.0, {
+            min = 0.0,
+            step = 0.001,
+        }),
+        {
+            keyType = 'mixed',
+            requiredKeys = { 'default' },
+            label = 'Fuel consumption by vehicle class',
+            description = 'Sets the fuel or battery charge consumed each second at the reference speed for every GTA vehicle class. Numeric keys are GTA class IDs; the “default” row is used when a class has no explicit rate. Values must be zero or greater, and changes take effect after kora_fuel restarts.',
+        }
+    )
+    Config.electricVehicles = Kora.config.list(Config.electricVehicles, Kora.config.string('', { minLength = 1 }), {
+        label = 'Electric vehicle models',
+        description = 'Lists GTA and add-on vehicle spawn names that use battery charge rather than petrol. The same list controls pump wording, server-side service validation, fuel drain, and the HUD fuel presentation.',
     })
-    Config.electricVehicles = Kora.config.list(Config.electricVehicles,
-        Kora.config.string('', { minLength = 1 }), {
-            label = 'Electric vehicle models',
-            description = 'Lists GTA and add-on vehicle spawn names that use battery charge rather than petrol. The same list controls pump wording, server-side service validation, fuel drain, and the HUD fuel presentation.',
-        })
     Config.electric.useNative = Kora.config.boolean(Config.electric.useNative, {
         label = 'Detect electric vehicles with the game native',
         description = 'Also asks the game whether a vehicle is electric, so new GTA electric models show the charge icon and Charge vehicle pump wording without being listed. Pricing and server validation still use the electric vehicle model list. Has no effect on game builds without the native.',
     })
-    Config.pumpModels = Kora.config.list(Config.pumpModels,
-        Kora.config.string('', { minLength = 1 }), {
-            label = 'Fuel pump models',
-            description = 'Lists world prop model names that players can target to refuel or charge a nearby vehicle. Add compatible pump or charger props here when using custom map assets.',
-        })
-    Config.stations = Kora.config.list(Config.stations,
-        Kora.config.vector3(vector3(0.0, 0.0, 0.0)), {
-            label = 'Fuel station coordinates',
-            description = 'Lists the world positions where the server permits paid refuelling or charging. The server checks these coordinates before taking payment, so this list is an authorization boundary as well as interaction data.',
-        })
+    Config.pumpModels = Kora.config.list(Config.pumpModels, Kora.config.string('', { minLength = 1 }), {
+        label = 'Fuel pump models',
+        description = 'Lists world prop model names that players can target to refuel or charge a nearby vehicle. Add compatible pump or charger props here when using custom map assets.',
+    })
+    Config.stations = Kora.config.list(Config.stations, Kora.config.vector3(vector3(0.0, 0.0, 0.0)), {
+        label = 'Fuel station coordinates',
+        description = 'Lists the world positions where the server permits paid refuelling or charging. The server checks these coordinates before taking payment, so this list is an authorization boundary as well as interaction data.',
+    })
     Config.blips.enabled = Kora.config.boolean(Config.blips.enabled, {
         label = 'Show gas station blips',
         description = 'Shows a map blip at every coordinate in the fuel station list. Turn this off if another resource already draws fuel station blips.',
@@ -481,12 +587,13 @@ if Kora and Kora.config and Kora.config.adopt then
             description = 'Sets how many metres above the station coordinates the charge target zone is centred, normally around the middle of the charger prop.',
         }),
     }, { advanced = true })
-    Config.charging.propModels = Kora.config.list(Config.charging.propModels,
-        Kora.config.string('', { minLength = 1 }), {
+    Config.charging.propModels =
+        Kora.config.list(Config.charging.propModels, Kora.config.string('', { minLength = 1 }), {
             label = 'Extra charger prop models',
             description = 'Lists optional world prop model names, such as custom map EV chargers, that also offer the charge option when they are inside a charging station’s service radius.',
         })
-    Config.charging.stations = Kora.config.list(Config.charging.stations,
+    Config.charging.stations = Kora.config.list(
+        Config.charging.stations,
         Kora.config.object({
             label = Kora.config.string('Charging station', { minLength = 1 }),
             coords = Kora.config.vector3(vector3(0.0, 0.0, 0.0)),
@@ -494,10 +601,12 @@ if Kora and Kora.config and Kora.config.adopt then
             offset = Kora.config.optional(nil, Kora.config.vector3(vector3(0.0, 0.0, 0.0))),
             radius = Kora.config.optional(nil, Kora.config.number(0.0, { min = 0.0, step = 0.25 })),
             hideModel = Kora.config.optional(nil, Kora.config.string('')),
-        }), {
+        }),
+        {
             label = 'EV charging stations',
             description = 'Lists the charging stations: a name shown on the map and in messages, the ground position and heading of the charger, an optional world-space offset in metres, an optional target radius (0 uses the default) and an optional world prop model to hide where the charger stands. The server only takes payment for charging near these positions. A station with an invalid field is skipped with a console warning; the others still load.',
-        })
+        }
+    )
     Config.charging.blips.enabled = Kora.config.boolean(Config.charging.blips.enabled, {
         label = 'Show charging station blips',
         description = 'Shows a map blip at every charging station. Turn this off if another resource already draws them.',
