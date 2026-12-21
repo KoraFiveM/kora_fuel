@@ -1,7 +1,9 @@
 Fuel = Fuel or {}
 
 local function hash(model)
-    if type(model) == 'number' then return model end
+    if type(model) == 'number' then
+        return model
+    end
     return joaat(model)
 end
 
@@ -16,8 +18,12 @@ local function electricSet()
     if list ~= electricSource then
         electricModels, electricSource = {}, list
         for _, model in ipairs(list or {}) do
-            if type(model) == 'string' then model = model:match('^%s*(.-)%s*$') end
-            if model ~= '' then electricModels[hash(model)] = true end
+            if type(model) == 'string' then
+                model = model:match('^%s*(.-)%s*$')
+            end
+            if model ~= '' then
+                electricModels[hash(model)] = true
+            end
         end
     end
     return electricModels
@@ -33,8 +39,12 @@ end
 ---@return number
 function Fuel.clampLevel(value)
     value = tonumber(value) or 0
-    if value < 0 then return 0 end
-    if value > Config.maxLevel then return Config.maxLevel end
+    if value < 0 then
+        return 0
+    end
+    if value > Config.maxLevel then
+        return Config.maxLevel
+    end
     return value
 end
 
@@ -55,7 +65,9 @@ end
 ---@return boolean
 function Fuel.isPaymentAccount(account)
     for _, allowed in ipairs(Config.paymentAccounts or {}) do
-        if account == allowed then return true end
+        if account == allowed then
+            return true
+        end
     end
     return false
 end
@@ -66,9 +78,13 @@ end
 ---@return table|vector3 position
 function Fuel.chargerPosition(station)
     local at, offset = station.coords, station.offset
-    if type(offset) ~= 'table' and type(offset) ~= 'vector3' then return at end
+    if type(offset) ~= 'table' and type(offset) ~= 'vector3' then
+        return at
+    end
     local dx, dy, dz = tonumber(offset.x) or 0.0, tonumber(offset.y) or 0.0, tonumber(offset.z) or 0.0
-    if dx == 0.0 and dy == 0.0 and dz == 0.0 then return at end
+    if dx == 0.0 and dy == 0.0 and dz == 0.0 then
+        return at
+    end
     return vector3(at.x + dx, at.y + dy, at.z + dz)
 end
 
@@ -78,22 +94,31 @@ end
 ---@return number|nil distance metres to that station
 function Fuel.nearestCharger(coords, maxDistance)
     local charging = Config.charging
-    if not charging or not coords then return nil end
+    if not charging or not coords then
+        return nil
+    end
     local best, bestDistance
     for _, station in ipairs(charging.stations or {}) do
         local at = Fuel.chargerPosition(station)
         local dx, dy, dz = coords.x - at.x, coords.y - at.y, coords.z - at.z
         local distance = math.sqrt(dx * dx + dy * dy + dz * dz)
-        if not bestDistance or distance < bestDistance then best, bestDistance = station, distance end
+        if not bestDistance or distance < bestDistance then
+            best, bestDistance = station, distance
+        end
     end
-    if best and (not maxDistance or bestDistance <= maxDistance) then return best, bestDistance end
+    if best and (not maxDistance or bestDistance <= maxDistance) then
+        return best, bestDistance
+    end
 end
 
 ---True when dedicated EV charging stations are configured and switched on.
 ---@return boolean
 function Fuel.chargingEnabled()
     local charging = Config.charging
-    return charging ~= nil and charging.enabled == true and type(charging.stations) == 'table' and #charging.stations > 0
+    return charging ~= nil
+        and charging.enabled == true
+        and type(charging.stations) == 'table'
+        and #charging.stations > 0
 end
 
 ---Whether petrol pumps may service electric vehicles. They always may when
@@ -129,7 +154,9 @@ end
 
 local rounders = {
     up = math.ceil,
-    nearest = function(value) return math.floor(value + 0.5) end,
+    nearest = function(value)
+        return math.floor(value + 0.5)
+    end,
     down = math.floor,
 }
 
